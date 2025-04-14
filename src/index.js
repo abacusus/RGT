@@ -1,0 +1,1 @@
+export { default as GoogleMapsScreen } from './screens/GoogleMapsScreen';
