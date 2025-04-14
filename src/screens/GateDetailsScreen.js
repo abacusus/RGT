@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, ScrollView, Dimensions } from 'react-native';
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     padding: 20,
     backgroundColor: '#f5f5f5',
+  },
+  scrollContainer: {
+    flexGrow: 1,
   },
   title: {
     fontSize: 24,
@@ -162,76 +164,78 @@ function GateDetailScreen({ route }) {
 
   return (
     <ErrorBoundary>
-      <View style={styles.container}>
-        <Text style={styles.title}>Gate {safeGate.gateNumber} Details</Text>
-        <View style={styles.detailItem}>
-          <Text style={styles.detailLabel}>Name:</Text>
-          <Text style={styles.detailValue}>{safeGate.name}</Text>
-        </View>
-        <View style={styles.detailItem}>
-          <Text style={styles.detailLabel}>Latitude:</Text>
-          <Text style={styles.detailValue}>{safeGate.latitude}</Text>
-        </View>
-        <View style={styles.detailItem}>
-          <Text style={styles.detailLabel}>Longitude:</Text>
-          <Text style={styles.detailValue}>{safeGate.longitude}</Text>
-        </View>
-        <View style={styles.detailItem}>
-          <Text style={styles.detailLabel}>Route:</Text>
-          <Text style={styles.detailValue}>{safeGate.route}</Text>
-        </View>
-        {safeGate.nearest_station.name !== 'N/A' && (
+      <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40 }}>
+        <View style={styles.scrollContainer}>
+          <Text style={styles.title}>Gate {safeGate.gateNumber} Details</Text>
           <View style={styles.detailItem}>
-            <Text style={styles.detailLabel}>Nearest Station:</Text>
-            <Text style={styles.detailValue}>
-              {safeGate.nearest_station.name} ({safeGate.nearest_station.code})
-            </Text>
+            <Text style={styles.detailLabel}>Name:</Text>
+            <Text style={styles.detailValue}>{safeGate.name}</Text>
           </View>
-        )}
-        {(safeGate.adjacent_stations.before.name !== 'N/A' || safeGate.adjacent_stations.after.name !== 'N/A') && (
           <View style={styles.detailItem}>
-            <Text style={styles.detailLabel}>Adjacent Stations:</Text>
-            <Text style={styles.detailValue}>
-              Before: {safeGate.adjacent_stations.before.name} ({safeGate.adjacent_stations.before.code})
-            </Text>
-            <Text style={styles.detailValue}>
-              After: {safeGate.adjacent_stations.after.name} ({safeGate.adjacent_stations.after.code})
-            </Text>
+            <Text style={styles.detailLabel}>Latitude:</Text>
+            <Text style={styles.detailValue}>{safeGate.latitude}</Text>
           </View>
-        )}
-        {(safeGate.junctions.before.name !== 'N/A' || safeGate.junctions.after.name !== 'N/A') && (
           <View style={styles.detailItem}>
-            <Text style={styles.detailLabel}>Junctions:</Text>
-            <Text style={styles.detailValue}>
-              Before: {safeGate.junctions.before.name} ({safeGate.junctions.before.code})
-            </Text>
-            <Text style={styles.detailValue}>
-              After: {safeGate.junctions.after.name} ({safeGate.junctions.after.code})
-            </Text>
+            <Text style={styles.detailLabel}>Longitude:</Text>
+            <Text style={styles.detailValue}>{safeGate.longitude}</Text>
           </View>
-        )}
-        <View style={styles.liveTrainContainer}>
-          <Text style={styles.liveTrainTitle}>Live Trains:</Text>
-          {safeGate.live_trains.length > 0 ? (
-            safeGate.live_trains.map((train, index) => (
-              <View style={styles.trainItem} key={index}>
-                <Text style={styles.trainLabel}>Train Number:</Text>
-                <Text style={styles.trainValue}>{train.trainNumber || 'N/A'}</Text>
-                <Text style={styles.trainLabel}>Train Name:</Text>
-                <Text style={styles.trainValue}>{train.trainName || 'N/A'}</Text>
-                <Text style={styles.trainLabel}>Departure:</Text>
-                <Text style={styles.trainValue}>{train.schedule?.departure || 'N/A'}</Text>
-              </View>
-            ))
-          ) : (
-            <Text style={styles.detailValue}>No live trains found.</Text>
+          <View style={styles.detailItem}>
+            <Text style={styles.detailLabel}>Route:</Text>
+            <Text style={styles.detailValue}>{safeGate.route}</Text>
+          </View>
+          {safeGate.nearest_station.name !== 'N/A' && (
+            <View style={styles.detailItem}>
+              <Text style={styles.detailLabel}>Nearest Station:</Text>
+              <Text style={styles.detailValue}>
+                {safeGate.nearest_station.name} ({safeGate.nearest_station.code})
+              </Text>
+            </View>
           )}
+          {(safeGate.adjacent_stations.before.name !== 'N/A' || safeGate.adjacent_stations.after.name !== 'N/A') && (
+            <View style={styles.detailItem}>
+              <Text style={styles.detailLabel}>Adjacent Stations:</Text>
+              <Text style={styles.detailValue}>
+                Before: {safeGate.adjacent_stations.before.name} ({safeGate.adjacent_stations.before.code})
+              </Text>
+              <Text style={styles.detailValue}>
+                After: {safeGate.adjacent_stations.after.name} ({safeGate.adjacent_stations.after.code})
+              </Text>
+            </View>
+          )}
+          {(safeGate.junctions.before.name !== 'N/A' || safeGate.junctions.after.name !== 'N/A') && (
+            <View style={styles.detailItem}>
+              <Text style={styles.detailLabel}>Junctions:</Text>
+              <Text style={styles.detailValue}>
+                Before: {safeGate.junctions.before.name} ({safeGate.junctions.before.code})
+              </Text>
+              <Text style={styles.detailValue}>
+                After: {safeGate.junctions.after.name} ({safeGate.junctions.after.code})
+              </Text>
+            </View>
+          )}
+          <View style={styles.liveTrainContainer}>
+            <Text style={styles.liveTrainTitle}>Live Trains:</Text>
+            {safeGate.live_trains.length > 0 ? (
+              safeGate.live_trains.map((train, index) => (
+                <View style={styles.trainItem} key={index}>
+                  <Text style={styles.trainLabel}>Train Number:</Text>
+                  <Text style={styles.trainValue}>{train.trainNumber || 'N/A'}</Text>
+                  <Text style={styles.trainLabel}>Train Name:</Text>
+                  <Text style={styles.trainValue}>{train.trainName || 'N/A'}</Text>
+                  <Text style={styles.trainLabel}>Departure:</Text>
+                  <Text style={styles.trainValue}>{train.schedule?.departure || 'N/A'}</Text>
+                </View>
+              ))
+            ) : (
+              <Text style={styles.detailValue}>No live trains found.</Text>
+            )}
+          </View>
+          <View style={styles.gateStatusContainer}>
+            <Text style={styles.gateStatusTitle}>Gate Status:</Text>
+            <Text style={styles.gateStatusText}>{safeGate.gate_status}</Text>
+          </View>
         </View>
-        <View style={styles.gateStatusContainer}>
-          <Text style={styles.gateStatusTitle}>Gate Status:</Text>
-          <Text style={styles.gateStatusText}>{safeGate.gate_status}</Text>
-        </View>
-      </View>
+      </ScrollView>
     </ErrorBoundary>
   );
 }
