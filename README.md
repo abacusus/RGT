@@ -3,6 +3,8 @@
 
 **Railway Gate Tracker (RGT)** is a React Native Android application designed to provide real-time tracking of railway gates and train movements. It integrates GPS-based gate detection, station proximity analysis, and live train data scraping from NTES to enhance commuter safety and convenience.
 
+Original project by Arun B M: https://github.com/ad714/railway-gate-tracker
+
 ---
 
 ## 🚀 Features
